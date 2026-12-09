@@ -37,30 +37,30 @@ if (
 
 RAJ_AVATAR = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
 <defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1">
-<stop stop-color="#183d32"/><stop offset="1" stop-color="#102a24"/></linearGradient></defs>
+<stop stop-color="#00F05A"/><stop offset="1" stop-color="#101713"/></linearGradient></defs>
 <circle cx="48" cy="48" r="48" fill="url(#pg)"/>
 <text x="48" y="62" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="42"
       font-weight="800" fill="#fff">R</text>
 </svg>"""
 USER_AVATAR = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
-<circle cx="48" cy="48" r="48" fill="#e8f3e8"/>
-<circle cx="48" cy="34" r="14" fill="none" stroke="#183d32" stroke-width="5"/>
+<circle cx="48" cy="48" r="48" fill="#151A17"/>
+<circle cx="48" cy="34" r="14" fill="none" stroke="#00F05A" stroke-width="5"/>
 <path d="M20 82c2-16 13-25 28-25s26 9 28 25" fill="none"
-      stroke="#183d32" stroke-width="5" stroke-linecap="round"/>
+      stroke="#00F05A" stroke-width="5" stroke-linecap="round"/>
 </svg>"""
 
 
 def apply_dashboard_styles():
-    # One product, one look: the forest-green and lime palette,
+    # One product, one look: the dark and neon-green palette,
     # with the interview framed as a single centred chat card.
     st.markdown(
         """
         <style>
-        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
-        :root { --blue: #183d32; --blue-dark: #102a24; --lime: #b7f36b; --navy: #172820;
-                --slate: #617267; --line: #dce7dc; --soft: #f7f8f3; --mint: #e8f3e8;
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        :root { --blue: #00F05A; --blue-dark: #00D94F; --lime: #00F05A; --navy: #F5F7F5;
+                --slate: #929A94; --line: #252C27; --soft: #101713; --mint: #151A17;
                 --card-w: 600px; --gutter: 28px; }
-        html, body, [class*="st-"], button, input, textarea { font-family: "Manrope", Arial, sans-serif; }
+        html, body, [class*="st-"], button, input, textarea { font-family: "Inter", Arial, sans-serif; }
         [data-testid="stIconMaterial"], span[class*="material-symbols"], .material-symbols-rounded { font-family: "Material Symbols Rounded" !important; }
         [data-testid="stAppViewContainer"] {
             color: var(--navy);
@@ -69,7 +69,7 @@ def apply_dashboard_styles():
                 linear-gradient(180deg, #f7f8f3 0%, #e8f3e8 100%);
         }
         [data-testid="stSidebar"] { display: none; }
-        [data-testid="stHeader"] { background: transparent; }
+        [data-testid="stHeader"] { background: transparent; pointer-events: none; }
         [data-testid="stToolbar"], [data-testid="stStatusWidget"], [data-testid="stDecoration"], [data-testid="stAppDeployButton"] { display: none !important; }
         [data-testid="stMainBlockContainer"] {
             position: relative; max-width: var(--card-w); margin: var(--gutter) auto 0;
@@ -178,8 +178,29 @@ def apply_dashboard_styles():
         [data-testid="stFileUploader"] section { border: 1px dashed var(--line); border-radius: 14px; background: var(--soft); padding: 1rem; }
         [data-testid="stFileUploader"] { margin-top: 18px; }
         .st-key-resume_continue { margin-top: 6px; }
-        .st-key-choose { margin-top: 18px; }
-        .st-key-choose [data-testid="stHorizontalBlock"] { gap: 16px; }
+        .interview-ready { margin: .25rem 0 1.1rem; padding: 1.25rem 1.35rem;
+            border: 1px solid var(--line); border-radius: 16px; background: #151A17; }
+        .interview-ready .eyebrow { color: var(--lime); font-size: .72rem; font-weight: 800;
+            letter-spacing: .1em; text-transform: uppercase; }
+        .interview-ready h1 { margin: .45rem 0 .35rem; color: var(--navy); font-size: 1.65rem; line-height: 1.2; }
+        .interview-ready p { margin: 0; color: var(--slate); line-height: 1.6; }
+        .question-preview { display: flex; align-items: flex-start; gap: .85rem; margin: .65rem 0;
+            padding: .95rem 1rem; border: 1px solid var(--line); border-radius: 13px; background: #151A17; }
+        .question-preview .number { display: grid; flex: 0 0 30px; width: 30px; height: 30px;
+            place-items: center; border-radius: 9px; color: #090B0A; background: var(--lime);
+            font-size: .78rem; font-weight: 800; }
+        .question-preview p { margin: .2rem 0 0; color: var(--navy); font-size: .95rem; line-height: 1.55; }
+        [data-testid="stDialog"] [role="dialog"] { color: var(--navy); background: #101713;
+            border: 1px solid var(--line); border-radius: 20px; }
+        [data-testid="stDialog"] [data-testid="stMarkdownContainer"] p { color: var(--slate); }
+        .mode-choice { min-height: 158px; margin: .25rem 0 .9rem; padding: 1.15rem;
+            border: 1px solid var(--line); border-radius: 15px; background: #151A17; }
+        .mode-choice .mode-icon { display: grid; width: 38px; height: 38px; margin-bottom: .85rem;
+            place-items: center; border-radius: 11px; color: #090B0A; background: var(--lime);
+            font-size: 1.05rem; font-weight: 800; }
+        .mode-choice h3 { margin: 0 0 .35rem; color: var(--navy); font-size: 1rem; }
+        .mode-choice p { margin: 0; color: var(--slate); font-size: .84rem; line-height: 1.55; }
+        [data-testid="stDialog"] button { min-height: 42px; }
         [data-testid="stFileUploader"] section * { color: var(--navy); }
         [data-testid="stFileUploader"] section small, [data-testid="stFileUploader"] section span { color: var(--slate); }
         [data-testid="stFileUploader"] section button { background: #fff; }
@@ -240,11 +261,112 @@ def apply_dashboard_styles():
             background: var(--mint); color: var(--blue-dark); font-size: .88rem; font-weight: 700; overflow-wrap: anywhere; }
         .report-project { padding: 1.2rem; border: 1px solid var(--line); border-left: 4px solid var(--lime);
             border-radius: 14px; background: #fff; line-height: 1.7; overflow-wrap: anywhere; }
+        [data-testid="stAppViewContainer"] { color: var(--navy); background: #090B0A; }
+        [data-testid="stMainBlockContainer"] { background: #101713; border-color: var(--line); box-shadow: none; }
+        .st-key-cardhead::before { background: rgba(16, 23, 19, .97); }
+        [data-testid="stBottomBlockContainer"] { background: #101713; border-color: var(--line); box-shadow: none; }
+        .brand-mark { background: var(--lime); box-shadow: none; }
+        .brand-mark svg path, .brand-mark svg circle { stroke: #090B0A; fill: #090B0A; }
+        .brand strong, .brand small, .chip, .chip span, .chip svg { color: var(--navy); }
+        .chip { background: var(--mint); border-color: var(--line); }
+        .chip span { background: #202922; }
+        .chip svg { stroke: var(--lime); }
+        .av { background: #202922; box-shadow: none; }
+        .av.user { background: #202922; border-color: var(--line); }
+        .bubble, [data-testid="stChatMessageContent"] { background: #151A17; border-color: var(--line); color: var(--navy); }
+        .msg.me .bubble, [class*="st-key-umsg"] [data-testid="stChatMessageContent"] {
+            background: #202922; color: var(--navy); box-shadow: none;
+        }
+        [class*="st-key-umsg"] [data-testid="stChatMessage"] p { color: var(--navy); }
+        [data-testid="stMain"] p, [data-testid="stMain"] li, [data-testid="stMain"] label,
+        [data-testid="stMain"] h1, [data-testid="stMain"] h2, [data-testid="stMain"] h3,
+        [data-testid="stMain"] [data-testid="stWidgetLabel"],
+        [data-testid="stMain"] [data-testid="stMarkdownContainer"] { color: var(--navy); }
+        .candidate-summary, .candidate-detail, .report-score-card, .report-response,
+        .evaluation-card, .report-project, .mini-box, .dashboard-card, .skills,
+        .recommendation, .comparison, .step-visual, .browser, .question-card {
+            background: #151A17; border-color: var(--line); box-shadow: none;
+        }
+        .candidate-summary h3, .candidate-detail-value, .report-heading h1,
+        .report-section h2, .evaluation-question { color: var(--navy); }
+        .report-score-value { color: var(--lime); }
+        .report-score-track { background: #252C27; }
+        .report-score-fill { background: var(--lime); }
+        .evaluation-score, .report-pill, .minutes, .chip, .demo-label {
+            color: var(--navy); background: #202922; border-color: var(--line);
+        }
+        .report-project { border-left-color: var(--lime); }
+        [data-testid="stMetric"], [data-testid="stExpander"], [data-testid="stExpander"] details,
+        [data-testid="stFileUploader"] section, [data-testid="stForm"] {
+            color: var(--navy); background: #151A17; border-color: var(--line);
+        }
+        [data-testid="stFileUploader"] section *, [data-testid="stExpander"] summary,
+        [data-testid="stMetricLabel"] p, [data-testid="stMetricValue"] { color: var(--navy); }
+        [data-testid="stTextInput"] input, [data-testid="stTextArea"] textarea,
+        [data-testid="stChatInput"] { color: var(--navy); background: #090B0A; border-color: var(--line); }
+        [data-testid="stTextInput"] input:focus, [data-testid="stTextArea"] textarea:focus,
+        [data-testid="stChatInput"]:focus-within { border-color: var(--lime); box-shadow: 0 0 0 2px rgba(0, 240, 90, .14); }
+        [data-testid="stChatInput"] textarea { color: var(--navy); background: transparent; }
+        [data-testid="stMain"] button, [data-testid="stLinkButton"] a {
+            color: var(--navy); background: #151A17; border-color: var(--line); box-shadow: none;
+        }
+        [data-testid="stMain"] button:hover, [data-testid="stLinkButton"] a:hover {
+            color: var(--navy); background: #202922; border-color: #3A473E; box-shadow: none;
+        }
+        [data-testid="stMain"] button[kind="primary"], [data-testid="stChatInput"] button {
+            color: #090B0A; background: var(--lime); border-color: var(--lime); box-shadow: none;
+        }
+        [data-testid="stMain"] button[kind="primary"]:hover, [data-testid="stChatInput"] button:hover {
+            color: #090B0A; background: #00D94F; border-color: #00D94F;
+        }
+        [data-testid="stMain"] [data-testid="stFileUploader"] section {
+            border-color: var(--line); background: #101713;
+            transition: border-color .18s ease, background-color .18s ease;
+        }
+        [data-testid="stMain"] [data-testid="stFileUploader"] section:hover {
+            border-color: var(--lime); background: #151A17;
+        }
+        [data-testid="stMain"] [data-testid="stFileUploader"] section button {
+            color: var(--navy); background: #202922; border: 1px solid var(--line);
+            box-shadow: none; transform: none;
+        }
+        [data-testid="stMain"] [data-testid="stFileUploader"] section button:hover {
+            color: #090B0A; background: var(--lime); border-color: var(--lime);
+            box-shadow: none; transform: none;
+        }
+        [data-testid="stMain"] [data-testid="stFileUploader"] section button:focus-visible {
+            outline: 2px solid var(--lime); outline-offset: 2px;
+        }
+        [data-testid="stAlert"] { color: var(--navy); background: #151A17; border-color: var(--line); }
+        [data-testid="stAlert"] * { color: var(--navy); }
+        [data-testid="stSpinner"] { color: var(--lime); }
+        .minutes svg { stroke: var(--lime); }
         @media (max-width: 640px) {
             :root { --gutter: 0px; --card-w: 100%; }
             [data-testid="stMainBlockContainer"] { max-width: 100%; min-height: 100vh; height: auto; border-radius: 0; border: 0; }
             [data-testid="stBottomBlockContainer"] { padding: 6px 12px 14px; }
+            .st-key-cardhead { min-height: 72px !important; padding: 16px 14px !important; }
+            .st-key-cardhead .chip, .st-key-cardhead .brand small { display: none; }
+            .st-key-cardhead [data-testid="stHorizontalBlock"] {
+                flex-wrap: nowrap !important;
+                gap: .5rem;
+            }
+            .st-key-cardhead [data-testid="stColumn"]:first-child {
+                flex: 1 1 0% !important;
+                min-width: 0;
+                width: 0 !important;
+            }
+            .st-key-cardhead [data-testid="stColumn"]:last-child {
+                flex: 0 0 110px !important;
+                min-width: 0 !important;
+                max-width: 110px !important;
+                width: 110px !important;
+            }
+            .st-key-cardhead button { padding: 0 .35rem; font-size: 10px; white-space: nowrap; }
             .candidate-details, .feedback-columns { grid-template-columns: 1fr; }
+            .interview-ready { padding: 1rem; }
+            .interview-ready h1 { font-size: 1.4rem; }
+            .mode-choice { min-height: auto; }
             .report-score-grid { grid-template-columns: 1fr; }
             .candidate-summary, .evaluation-card, .report-score-card { padding: 1rem; }
             .evaluation-top { gap: .6rem; }
@@ -287,37 +409,52 @@ def initialise_session():
 
 
 def show_topbar():
-    # Card header: brand on the left, account chip on the right, actions in the same strip.
+    # Keep the brand, account, and navigation action on one aligned header row.
     account_email = st.session_state.get("authenticated_email")
     with st.container(key="cardhead"):
-        st.markdown(
-            f"""
-            <div class="card-head">
-                <div class="brand">
-                    <span class="brand-mark">
-                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                            <path d="M7.5 7.5h9v9h-9z" stroke="white" stroke-width="1.7"/>
-                            <path d="M12 3v4.5M12 16.5V21M3 12h4.5M16.5 12H21" stroke="white" stroke-width="1.7" stroke-linecap="round"/>
-                            <circle cx="12" cy="12" r="2" fill="white"/>
-                        </svg>
-                    </span>
-                    <span><strong>MyInterview AI</strong><small><i></i>RAJ IS ONLINE</small></span>
+        brand, action = st.columns([3.2, 1], gap="small")
+        with brand:
+            st.markdown(
+                f"""
+                <div class="card-head">
+                    <div class="brand">
+                        <span class="brand-mark">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M7.5 7.5h9v9h-9z" stroke="white" stroke-width="1.7"/>
+                                <path d="M12 3v4.5M12 16.5V21M3 12h4.5M16.5 12H21" stroke="white" stroke-width="1.7" stroke-linecap="round"/>
+                                <circle cx="12" cy="12" r="2" fill="white"/>
+                            </svg>
+                        </span>
+                        <span><strong>MyInterview AI</strong><small><i></i>RAJ IS ONLINE</small></span>
+                    </div>
+                    <div class="chip"><span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#00F05A" stroke-width="2" stroke-linecap="round">
+                            <circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg></span>{html.escape(str(account_email or "Guest demo"))}</div>
                 </div>
-                <div class="chip"><span>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="#183d32" stroke-width="2" stroke-linecap="round">
-                        <circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg></span>{account_email or "Guest demo"}</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+                """,
+                unsafe_allow_html=True,
+            )
         if account_email:
-            _, logout = st.columns([3.9, 1])
-            with logout:
+            with action:
                 if st.button("Log out", use_container_width=True, key="topbar_logout"):
                     clear_session()
                     st.session_state.pop("authenticated_email", None)
                     st.query_params.clear()
                     st.query_params["view"] = "login"
+                    st.rerun()
+        else:
+            with action:
+                if st.session_state.step in ("text", "video"):
+                    if st.button(
+                        "Back",
+                        use_container_width=True,
+                        key=f"{st.session_state.step}_back",
+                    ):
+                        st.session_state.step = "choose"
+                        st.rerun()
+                elif st.button("Back to home", use_container_width=True, key="demo_home"):
+                    clear_session()
+                    st.query_params.clear()
                     st.rerun()
 
 
@@ -530,37 +667,56 @@ def show_resume_screen():
     )
 
 
-def show_choose_screen():
-    # Let the user choose the video or text interview mode.
-    show_candidate_summary(st.session_state.get("resume_filename"))
-    show_chat()
-    choose = st.container(key="choose")
-    with choose:
-        left, right = st.columns(2)
+@st.dialog("Choose your interview format", width="small", dismissible=False)
+def show_interview_mode_dialog():
+    st.write(
+        "Your personalized questions are ready. Choose how you would like to practice."
+    )
     minutes = st.session_state.get("minutes_left")
     blocked = isinstance(minutes, int) and minutes < 2
+    video_clicked = False
+    text_clicked = False
+
+    left, right = st.columns(2)
     with left:
+        st.markdown(
+            """
+            <div class="mode-choice">
+                <span class="mode-icon">01</span>
+                <h3>Video interview</h3>
+                <p>Speak your answers with your AI interviewer. Allow microphone access when prompted.</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
         video_clicked = st.button(
             "Start video interview",
             type="primary",
             disabled=blocked,
             use_container_width=True,
-        )
-        st.caption(
-            "Uses up to 3 free avatar minutes. "
-            "Allow your microphone when the browser asks."
+            key="choose_video_mode",
         )
         if blocked:
-            st.warning(
-                "The free avatar minutes for this month are used up. "
-                "You can still practise in Text mode."
-            )
+            st.caption("Video practice is unavailable because this month's free avatar minutes are used up.")
+        else:
+            st.caption("Uses up to 3 free avatar minutes.")
     with right:
+        st.markdown(
+            """
+            <div class="mode-choice">
+                <span class="mode-icon">02</span>
+                <h3>Text interview</h3>
+                <p>Answer the same three questions by typing. No microphone or camera is needed.</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
         text_clicked = st.button(
             "Use text mode",
             use_container_width=True,
+            key="choose_text_mode",
         )
-        st.caption("Same 3 questions, but you type your answers.")
+
     if video_clicked:
         try:
             with st.spinner("Getting your video interviewer ready..."):
@@ -576,10 +732,38 @@ def show_choose_screen():
         st.session_state.mode = "video"
         st.session_state.step = "video"
         st.rerun()
+
     if text_clicked:
         st.session_state.mode = "text"
         st.session_state.step = "text"
         st.rerun()
+
+
+def show_choose_screen():
+    questions = st.session_state.questions
+    st.markdown(
+        """
+        <section class="interview-ready">
+            <span class="eyebrow">Interview preparation complete</span>
+            <h1>Your interview is ready</h1>
+            <p>Review your details and personalized questions, then choose video or text practice.</p>
+        </section>
+        """,
+        unsafe_allow_html=True,
+    )
+    show_candidate_summary(st.session_state.get("resume_filename"))
+    st.markdown("### Your interview questions")
+    for index, question in enumerate(questions, start=1):
+        st.markdown(
+            f"""
+            <div class="question-preview">
+                <span class="number">{index:02d}</span>
+                <p>{html.escape(str(question))}</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    show_interview_mode_dialog()
 
 
 def show_video_screen():

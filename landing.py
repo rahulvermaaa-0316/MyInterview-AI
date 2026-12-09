@@ -13,20 +13,20 @@ LANDING_HTML = r"""
   <title>MyInterview AI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --blue:#183d32; --blue-dark:#102a24; --navy:#172820;
-      --blue-50:#e8f3e8; --slate:#617267; --line:#dce7dc;
-      --soft:#f7f8f3; --white:#fff; --lime:#b7f36b;
+      --blue:#00F05A; --blue-dark:#00D94F; --navy:#F5F7F5;
+      --blue-50:#151A17; --slate:#929A94; --line:#252C27;
+      --soft:#090B0A; --white:#151A17; --lime:#00F05A;
     }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
-    body { margin:0; font-family:"Manrope",Arial,sans-serif; color:var(--navy); background:var(--soft); -webkit-font-smoothing:antialiased; }
+    body { margin:0; padding-top:76px; font-family:"Inter",Arial,sans-serif; color:var(--navy); background:var(--soft); -webkit-font-smoothing:antialiased; }
     a { color:inherit; text-decoration:none; }
     button { font:inherit; }
     .container { width:min(1180px, calc(100% - 48px)); margin-inline:auto; }
-    .nav { height:76px; border-bottom:1px solid rgba(220,231,220,.9); background:rgba(255,255,255,.96); position:sticky; top:0; z-index:50; backdrop-filter:blur(14px); }
+    .nav { position:fixed; top:0; left:0; right:0; z-index:50; height:76px; border-bottom:1px solid rgba(220,231,220,.9); background:rgba(255,255,255,.96); backdrop-filter:blur(14px); }
     .nav-inner { height:100%; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; }
     .brand { display:inline-flex; align-items:center; gap:10px; font-size:18px; font-weight:800; letter-spacing:-.4px; }
     .brand-mark { width:36px; height:36px; border-radius:10px; background:var(--blue); display:grid; place-items:center; box-shadow:0 8px 20px rgba(24,61,50,.18); }
@@ -90,7 +90,7 @@ LANDING_HTML = r"""
     .value { display:flex; align-items:center; justify-content:center; gap:10px; min-height:38px; border-right:1px solid var(--line); font-size:13px; font-weight:800; }
     .value:last-child { border-right:0; }
     .value svg { width:18px; height:18px; color:var(--blue); }
-    section { scroll-margin-top:76px; }
+    section { scroll-margin-top:92px; }
     .section { padding:112px 0; }
     .section-alt { background:var(--soft); }
     .section-head { max-width:720px; margin:0 auto 50px; text-align:center; }
@@ -209,7 +209,9 @@ LANDING_HTML = r"""
     }
     @media (max-width:700px) {
       .container { width:calc(100% - 32px); }
+      body { padding-top:68px; }
       .nav { height:68px; }
+      section { scroll-margin-top:84px; }
       .brand { font-size:16px; }
       .brand-mark { width:34px; height:34px; }
       .hero-inner { min-height:auto; gap:38px; padding-top:38px; padding-bottom:52px; }
@@ -246,6 +248,68 @@ LANDING_HTML = r"""
       .footer-main { min-height:190px; flex-direction:column; align-items:flex-start; justify-content:center; gap:24px; }
       .footer-links { flex-wrap:wrap; gap:18px; }
     }
+    body { color:#F5F7F5; background:#090B0A; }
+    .nav { background:rgba(9,11,10,.96); border-color:#252C27; }
+    .nav-links, .footer-links { color:#929A94; }
+    .brand-copy small, .hero-copy, .support, .section-head p, .card p,
+    .step-copy p, .score-copy > p, .comparison li, .footer-brand p,
+    .footer-bottom, .live { color:#929A94; }
+    .brand-mark { background:#00F05A; box-shadow:none; }
+    .brand-mark svg path, .brand-mark svg circle { stroke:#090B0A; fill:#090B0A; }
+    .hero, .section, .section-alt, .score-section, .final-cta { background:#090B0A; }
+    .hero-inner { background:#090B0A; }
+    .badge, .timer, .icon-box, .check, .demo-label, .tags span {
+      color:#00F05A; background:#151A17; border-color:#252C27;
+    }
+    .badge-dot, .live i { background:#00F05A; box-shadow:0 0 0 3px rgba(0,240,90,.12); }
+    h1 span, .step-copy small, .question-card small, .score-float small,
+    .value svg, .pdf-icon, .compact-question b { color:#00F05A; }
+    .btn-primary, .step-num strong { color:#090B0A; background:#00F05A; }
+    .btn-primary:hover { color:#090B0A; background:#00D94F; box-shadow:none; }
+    .btn-secondary, .menu-button { color:#F5F7F5; background:#151A17; border-color:#252C27; }
+    .btn-secondary:hover, .menu-button:hover { color:#F5F7F5; background:#202922; border-color:#3A473E; }
+    .browser, .browser-bar, .question-card, .score-float, .card, .step-num,
+    .step-visual, .dashboard-card, .dashboard-head, .metric, .answer-feedback,
+    .skills, .recommendation, .comparison, .upload-ui, .pdf-icon, .mini-box {
+      color:#F5F7F5; background:#151A17; border-color:#252C27; box-shadow:none;
+    }
+    .browser-bar, .question-card, .dashboard-head { border-bottom-color:#252C27; }
+    .session { background:#101713; }
+    .video-panel.ai, .compact-avatar { background:#101713; }
+    .video-panel.ai::after { background:#202922; }
+    .avatar-head { background:#151A17; }
+    .avatar-head::before { border-color:#00F05A; }
+    .avatar-head::after { background:#00F05A; box-shadow:21px 0 #00F05A; }
+    .candidate-view { background:#202922; }
+    .candidate-view::before { background:#151A17; }
+    .candidate-view::after { background:#101713; }
+    .value-strip, footer { background:#101713; border-color:#252C27; }
+    .value { border-color:#252C27; }
+    .value svg { stroke:currentColor; }
+    .section-head h2, .card h3, .step-copy h3, .score-copy h2,
+    .comparison h3, .dashboard-head h3, .mini-box b, .recommendation strong,
+    .answer-feedback h4, .recommendation h4, .metric strong { color:#F5F7F5; }
+    .process::before { background:#252C27; }
+    .step-num { box-shadow:0 0 0 8px #090B0A; }
+    .step-num strong { box-shadow:none; }
+    .upload-ui { background:#101713; border-color:#3A473E; }
+    .upload-success { color:#00F05A; background:#202922; }
+    .metric span { color:#929A94; }
+    .tags span { color:#00F05A; }
+    .comparison.ai { border-color:#3A473E; }
+    .comparison.ai li { color:#F5F7F5; }
+    .comparison li::before { background:#555F58; }
+    .comparison.ai li::before { background:#00F05A; box-shadow:0 0 0 3px rgba(0,240,90,.12); }
+    .cta-box { color:#F5F7F5; background:#101713; border:1px solid #252C27; }
+    .cta-box p, .cta-support { color:#929A94; }
+    .footer-bottom { border-color:#252C27; }
+    .card:hover { transform:translateY(-3px); border-color:#3A473E; box-shadow:none; }
+    @media (max-width:980px) {
+      .nav-links { background:#151A17; border-color:#252C27; box-shadow:none; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .card, .btn { transition:none; }
+    }
   </style>
 </head>
 <body>
@@ -278,11 +342,11 @@ LANDING_HTML = r"""
       <div class="container hero-inner">
         <div class="hero-content reveal">
           <div class="badge"><span class="badge-dot"></span> AI-POWERED MOCK INTERVIEWS</div>
-          <h1>Your Next Opportunity Starts With <span>One Interview.</span></h1>
-          <p class="hero-copy">Practice smarter, prepare better, and discover what you're missing. MyInterview AI conducts personalized mock interviews based on your resume and target job role, then delivers actionable feedback to help you become job-ready.</p>
+          <h1>Practice with <span>AI Mock Interviews.</span></h1>
+          <p class="hero-copy">Your Personal AI Interview Partner. Upload your resume, get role-specific questions, practice in video or text, and receive clear feedback to help you prepare with confidence.</p>
           <div class="hero-actions">
-            <button class="btn btn-primary interview-link">Create Your Account <span>→</span></button>
-            <button class="btn btn-secondary demo-link">Try Demo</button>
+            <button class="btn btn-primary interview-link">Start Free Interview <span>→</span></button>
+            <a class="btn btn-secondary" href="#how">How It Works</a>
           </div>
           <p class="support">5-minute AI-powered interviews. Personalized feedback. A clearer path to your dream job.</p>
         </div>
@@ -357,8 +421,8 @@ LANDING_HTML = r"""
       <div class="container">
         <div class="section-head reveal"><h2>Everything You Need to Prepare With Confidence.</h2><p>More than a list of interview questions. A personalized preparation experience designed to help you understand where you stand.</p></div>
         <div class="feature-grid">
-          <article class="card reveal"><div class="icon-box"><svg viewBox="0 0 24 24" fill="none"><path d="M6 3h9l3 3v15H6V3Z" stroke="currentColor" stroke-width="1.8"/><path d="M15 3v4h4M9 12h6M9 16h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3>Resume-Based Personalization</h3><p>Upload your resume and target job role to receive interview questions tailored to your experience and career direction.</p></article>
-          <article class="card reveal"><div class="icon-box"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M9 10h6M9 14h4M8 19v2M16 19v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3>AI-Powered Interview Practice</h3><p>Practice with MyInterview AI in a focused, personalized interview experience.</p></article>
+          <article class="card reveal"><div class="icon-box"><svg viewBox="0 0 24 24" fill="none"><path d="M6 3h9l3 3v15H6V3Z" stroke="currentColor" stroke-width="1.8"/><path d="M15 3v4h4M9 12h6M9 16h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3>Resume Analysis</h3><p>Share your resume and target role to prepare a personalized interview around your experience.</p></article>
+          <article class="card reveal"><div class="icon-box"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M9 10h6M9 14h4M8 19v2M16 19v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3>AI-Generated Questions</h3><p>Get three role-relevant questions generated from your resume and the job role you choose.</p></article>
           <article class="card reveal"><div class="icon-box"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="13" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="m16 10 5-3v10l-5-3" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div><h3>Video &amp; Text Interview Modes</h3><p>Choose between video-based and text-based interviews depending on how you prefer to practice.</p></article>
           <article class="card reveal"><div class="icon-box"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4h14v12H9l-4 4V4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8h6M9 12h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3>Answer-by-Answer Feedback</h3><p>Understand what worked, what could be improved, and how to communicate your answers more effectively.</p></article>
           <article class="card reveal"><div class="icon-box"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5M11 8v6M8 11h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3>Missing Skills Detection</h3><p>Identify important skills that are missing from your resume compared with your target job role.</p></article>
@@ -378,7 +442,7 @@ LANDING_HTML = r"""
             <li><span class="check">✓</span> Identify skills missing from your resume</li>
             <li><span class="check">✓</span> Discover what to improve next</li>
           </ul>
-          <button class="btn btn-primary interview-link">Create Your Account <span>→</span></button>
+          <button class="btn btn-primary interview-link">Start Free Interview <span>→</span></button>
         </div>
         <div class="dashboard-card reveal">
           <span class="demo-label">ASSESSMENT PREVIEW</span>
@@ -405,7 +469,7 @@ LANDING_HTML = r"""
         <div class="cta-box reveal">
           <h2>Your Next Interview Could Be Your Best One Yet.</h2>
           <p>Stop guessing what interviewers expect. Start practicing, discover your gaps, and take the next step toward becoming job-ready.</p>
-          <button class="btn btn-primary interview-link">Create Your Account <span>→</span></button>
+          <button class="btn btn-primary interview-link">Start Free Interview <span>→</span></button>
           <div class="cta-support">Upload your resume. Choose your role. Take your first 5-minute AI interview.</div>
         </div>
       </div>
@@ -427,7 +491,28 @@ LANDING_HTML = r"""
       const open = navLinks.classList.toggle('open');
       menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', event => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (!target) return;
+        event.preventDefault();
+        navLinks.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        const scrollMargin = parseFloat(window.getComputedStyle(target).scrollMarginTop) || 0;
+        const targetPosition = target.getBoundingClientRect().top + window.scrollY - scrollMargin;
+        window.scrollTo({
+          top: Math.max(targetPosition, 0),
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        });
+      });
+    });
+    function fitFrameToViewport() {
+      if (window.frameElement) {
+        window.frameElement.style.height = `${window.parent.innerHeight}px`;
+      }
+    }
+    fitFrameToViewport();
+    window.addEventListener('resize', fitFrameToViewport);
     function navigateTo(view, demo) {
         const url = new URL(window.top.location.href);
         url.searchParams.set('view', view);
@@ -477,4 +562,4 @@ def render_landing():
         """,
         unsafe_allow_html=True,
     )
-    components.html(LANDING_HTML, height=5600, scrolling=True)
+    components.html(LANDING_HTML, height=900, scrolling=True)

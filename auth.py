@@ -89,10 +89,14 @@ def authenticate_user(email, password):
 
 
 def _apply_auth_styles():
-    """Apply the shared forest-green theme to the account screens."""
+    """Apply the shared dark neon-green theme to the account screens."""
     st.markdown(
         """
         <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        html, body, [class*="st-"], button, input, textarea {
+            font-family: "Inter", Arial, sans-serif;
+        }
         [data-testid="stAppViewContainer"] {
             --text-color: #172820;
             --background-color: #f7f8f3;
@@ -180,6 +184,45 @@ def _apply_auth_styles():
             [data-testid="stForm"] { padding: 1rem; }
             .auth-panel { min-height: auto; padding: 1.5rem; }
         }
+        [data-testid="stAppViewContainer"] { color: #F5F7F5; background: #090B0A; }
+        [data-testid="stHeader"] { background: transparent; }
+        [data-testid="stMainBlockContainer"] { max-width: 1160px; padding: 2rem; }
+        [data-testid="stMain"] h1, [data-testid="stMain"] label,
+        [data-testid="stMain"] [data-testid="stWidgetLabel"] { color: #F5F7F5; }
+        [data-testid="stMain"] [data-testid="stCaptionContainer"] { color: #929A94; }
+        [data-testid="stForm"], .auth-panel {
+            color: #F5F7F5; background: #151A17; border-color: #252C27; box-shadow: none;
+        }
+        [data-testid="stForm"] input {
+            color: #F5F7F5; background: #090B0A; border-color: #252C27;
+        }
+        [data-testid="stForm"] input:focus {
+            border-color: #00F05A; box-shadow: 0 0 0 2px rgba(0, 240, 90, .14);
+        }
+        [data-testid="stBaseButton-primaryFormSubmit"], [data-testid="stMain"] button[kind="primary"] {
+            color: #090B0A; background: #00F05A; border-color: #00F05A; box-shadow: none;
+        }
+        [data-testid="stBaseButton-primaryFormSubmit"]:hover,
+        [data-testid="stMain"] button[kind="primary"]:hover {
+            color: #090B0A; background: #00D94F; border-color: #00D94F;
+        }
+        [data-testid="stMain"] button:not([kind="primary"]) {
+            color: #F5F7F5; background: #151A17; border-color: #252C27;
+        }
+        [data-testid="stMain"] button:not([kind="primary"]):hover {
+            background: #202922; border-color: #3A473E;
+        }
+        .auth-brand { color: #F5F7F5; }
+        .auth-brand-copy small { color: #929A94; }
+        .auth-brand-mark { background: #00F05A; box-shadow: none; }
+        .auth-brand-mark svg path, .auth-brand-mark svg circle { stroke: #090B0A; fill: #090B0A; }
+        .auth-panel { background: #101713; }
+        .auth-panel h2 { color: #F5F7F5; }
+        .auth-panel p, .auth-panel li { color: #929A94; }
+        .auth-panel li::marker { color: #00F05A; }
+        @media (max-width: 700px) {
+            [data-testid="stMainBlockContainer"] { padding: 1.25rem 1rem; }
+        }
         </style>
         """,
         unsafe_allow_html=True,
@@ -187,7 +230,7 @@ def _apply_auth_styles():
 
 
 def _apply_login_styles():
-    """Apply the forest-green theme to the login page only."""
+    """Apply the shared account layout to login and signup."""
     st.markdown(
         """
         <style>
@@ -371,6 +414,94 @@ def _apply_login_styles():
                 transition: none;
             }
         }
+        .st-key-login-shell [data-testid="stHorizontalBlock"] { align-items: stretch; }
+        .st-key-login-shell .auth-panel {
+            min-height: 430px; border: 1px solid #252C27; border-radius: 20px;
+            background: #101713; box-shadow: none;
+        }
+        .st-key-login-shell .auth-panel h2 { color: #F5F7F5; }
+        .st-key-login-shell .auth-panel p, .st-key-login-shell .auth-panel li { color: #929A94; }
+        .st-key-login-card {
+            height: 100%; padding: 2rem; border: 1px solid #252C27;
+            border-radius: 20px; background: #151A17; box-shadow: none;
+        }
+        .st-key-login-card h1 { color: #F5F7F5; }
+        .st-key-login-card [data-testid="stCaptionContainer"] { color: #929A94; }
+        .st-key-login-card [data-testid="stForm"] {
+            padding: 0; border: 0; background: transparent; box-shadow: none;
+        }
+        .st-key-login-card [data-testid="stWidgetLabel"] label { color: #F5F7F5; }
+        .st-key-login-card [data-testid="stForm"] input {
+            color: #F5F7F5; background: #090B0A; border-color: #252C27;
+        }
+        .st-key-login-card [data-testid="stForm"] input:focus {
+            border-color: #00F05A; box-shadow: 0 0 0 2px rgba(0, 240, 90, .14);
+        }
+        .st-key-login-card [data-testid="stForm"] [data-testid="stBaseButton-primaryFormSubmit"] {
+            color: #090B0A; background: #00F05A; border-color: #00F05A; box-shadow: none;
+        }
+        .st-key-login-card [data-testid="stForm"] [data-testid="stBaseButton-primaryFormSubmit"]:hover {
+            color: #090B0A; background: #00D94F; border-color: #00D94F;
+        }
+        .st-key-login-card [data-testid="stButton"] button {
+            color: #F5F7F5; background: transparent; border-color: transparent;
+        }
+        .st-key-login-card [data-testid="stButton"] button:hover {
+            color: #00F05A; background: #202922;
+        }
+        body:has(.st-key-login-shell) [data-testid="stAppViewContainer"] {
+            color: #F5F7F5; background: #090B0A;
+        }
+        body:has(.st-key-login-shell) [data-testid="stMainBlockContainer"] {
+            background: transparent; border: 0; box-shadow: none;
+        }
+        body:has(.st-key-login-shell) [data-testid="stHeader"] { background: transparent; }
+        .st-key-login-shell .auth-brand { color: #F5F7F5; }
+        .st-key-login-shell .auth-brand-copy small { color: #929A94; }
+        .st-key-login-shell .auth-brand-mark { background: #00F05A; box-shadow: none; }
+        .st-key-login-shell .auth-brand-mark svg path,
+        .st-key-login-shell .auth-brand-mark svg circle { stroke: #090B0A; fill: #090B0A; }
+        @media (max-width: 760px) {
+            .st-key-login-shell [data-testid="stHorizontalBlock"] { flex-direction: column; gap: 1rem; }
+            .st-key-login-shell .auth-panel { min-height: auto; padding: 1.5rem; }
+            .st-key-login-shell .auth-panel h2 { margin-top: 2.5rem; font-size: 2rem; }
+            .st-key-login-card { padding: 1.5rem; }
+        }
+        .st-key-login-shell [data-testid="stIconMaterial"] {
+            color: #929A94;
+            font-family: "Material Symbols Rounded" !important;
+            font-feature-settings: "liga";
+            font-size: 1.25rem;
+            line-height: 1;
+        }
+        .st-key-login-shell button[aria-label="Show password"],
+        .st-key-login-shell button[aria-label="Hide password"] {
+            min-height: 2rem;
+            border: 0 !important;
+            color: #929A94 !important;
+            background: transparent !important;
+        }
+        .st-key-login-shell button[aria-label="Show password"]:hover,
+        .st-key-login-shell button[aria-label="Hide password"]:hover {
+            color: #00F05A !important;
+            background: #202922 !important;
+        }
+        .st-key-login-card button[data-testid="stBaseButton-secondary"] {
+            color: #F5F7F5 !important;
+            background: transparent !important;
+            border-color: transparent !important;
+        }
+        .st-key-login-card button[data-testid="stBaseButton-secondary"] p {
+            color: #F5F7F5 !important;
+        }
+        .st-key-login-card button[data-testid="stBaseButton-secondary"]:hover {
+            color: #00F05A !important;
+            background: #202922 !important;
+            border-color: #252C27 !important;
+        }
+        .st-key-login-card button[data-testid="stBaseButton-secondary"]:hover p {
+            color: #00F05A !important;
+        }
         </style>
         """,
         unsafe_allow_html=True,
@@ -484,40 +615,43 @@ def render_login():
 def render_signup():
     """Render the account creation form and save a new account."""
     _apply_auth_styles()
-    left, right = st.columns([1, 1], gap="large")
-    with left:
-        _show_auth_intro(True)
-    with right:
-        st.title("Create your account")
-        st.caption("It only takes a moment to get started.")
-        with st.form("signup_form"):
-            name = st.text_input("Full name")
-            email = st.text_input("Email address")
-            password = st.text_input(
-                "Password (8+ characters)", type="password"
-            )
-            confirmation = st.text_input(
-                "Confirm password", type="password"
-            )
-            submitted = st.form_submit_button(
-                "Create account", type="primary", use_container_width=True
-            )
-        if submitted:
-            if password != confirmation:
-                st.error("Your passwords do not match.")
-            else:
-                try:
-                    account_email = register_user(name, email, password)
-                except ValueError as error:
-                    st.error(str(error))
-                except sqlite3.Error:
-                    st.error("Account creation is temporarily unavailable. Please try again.")
-                else:
-                    _enter_interview(account_email)
-        if st.button("Already have an account? Log in", use_container_width=True):
-            _open_view("login")
-        if st.button("Try Demo", use_container_width=True):
-            _start_demo()
-        if st.button("Back to home", key="signup_home"):
-            st.query_params.clear()
-            st.rerun()
+    _apply_login_styles()
+    with st.container(key="login-shell"):
+        left, right = st.columns([1, 1], gap="large")
+        with left:
+            _show_auth_intro(True)
+        with right:
+            with st.container(key="login-card"):
+                st.title("Create your account")
+                st.caption("It only takes a moment to get started.")
+                with st.form("signup_form"):
+                    name = st.text_input("Full name")
+                    email = st.text_input("Email address")
+                    password = st.text_input(
+                        "Password (8+ characters)", type="password"
+                    )
+                    confirmation = st.text_input(
+                        "Confirm password", type="password"
+                    )
+                    submitted = st.form_submit_button(
+                        "Create account", type="primary", use_container_width=True
+                    )
+                if submitted:
+                    if password != confirmation:
+                        st.error("Your passwords do not match.")
+                    else:
+                        try:
+                            account_email = register_user(name, email, password)
+                        except ValueError as error:
+                            st.error(str(error))
+                        except sqlite3.Error:
+                            st.error("Account creation is temporarily unavailable. Please try again.")
+                        else:
+                            _enter_interview(account_email)
+                if st.button("Already have an account? Log in", use_container_width=True):
+                    _open_view("login")
+                if st.button("Try Demo", use_container_width=True):
+                    _start_demo()
+                if st.button("Back to home", key="signup_home"):
+                    st.query_params.clear()
+                    st.rerun()
