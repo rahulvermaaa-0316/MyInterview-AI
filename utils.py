@@ -20,8 +20,9 @@ def get_key(name):
     except Exception:
         value = None
     if not value:
-        raise Exception(
-            f"A required API key is missing. Open your .env file, add {name}, and restart the app."
+        raise RuntimeError(
+            f"Missing required API key {name}. For local runs, add it to .env; "
+            "for Streamlit Community Cloud, add it under your app's Settings > Secrets."
         )
     return value
 

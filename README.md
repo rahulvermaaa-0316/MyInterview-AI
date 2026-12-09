@@ -101,6 +101,17 @@ Add your required API credentials to the local `.env` file.
 
 **Important:** Never upload your actual API keys or `.env` file to GitHub.
 
+For Streamlit Community Cloud, open your app's **Settings → Secrets** and add the
+keys in TOML format:
+
+```toml
+GROQ_API_KEY = "your-groq-api-key"
+BEY_API_KEY = "your-beyond-presence-api-key"
+```
+
+Save the secrets, then reboot the app if it does not restart automatically. Do not
+commit real API keys to this repository.
+
 ### 6. Run the Application
 
 ```bash
