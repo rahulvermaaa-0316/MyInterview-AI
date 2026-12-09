@@ -1,12 +1,13 @@
 """Small helpers shared by the app."""
 
 import os
+from pathlib import Path
 
 import streamlit as st
 from dotenv import load_dotenv
 from pypdf import PdfReader
 
-load_dotenv()
+load_dotenv(Path(__file__).resolve().with_name(".env"))
 
 
 def get_key(name):
